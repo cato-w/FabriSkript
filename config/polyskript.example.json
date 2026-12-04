@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "loadScriptsOnStartup": true,
+  "logScriptLoads": true,
+  "logScriptErrors": true,
+  "debugMode": false,
+  "allowMinecraftApi": true,
+  "allowScheduling": true,
+  "allowCommands": true,
+  "maxScriptExecutionMillis": 1000,
+  "maxScriptCount": 100,
+  "schedulerMinimumIntervalTicks": 1
+}

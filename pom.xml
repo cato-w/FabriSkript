@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>dev.polyskript</groupId><artifactId>polyskript-js</artifactId><version>0.1.0</version>
+  <name>PolySkript JS</name>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>25</maven.compiler.release>
+    <minecraft.version>26.3</minecraft.version><loader.version>0.20.1</loader.version>
+    <fabric-api.version>0.169.0+26.3</fabric-api.version><graaljs.version>25.2.4</graaljs.version>
+  </properties>
+  <repositories>
+    <repository><id>fabric</id><url>https://maven.fabricmc.net/</url></repository>
+    <repository><id>mojang-libraries</id><url>https://libraries.minecraft.net/</url></repository>
+    <repository><id>central</id><url>https://repo.maven.apache.org/maven2/</url></repository>
+  </repositories>
+  <dependencies>
+    <!-- build.bat downloads the official, unobfuscated bundled server jar into this path. -->
+    <dependency><groupId>com.mojang</groupId><artifactId>minecraft-server-named</artifactId><version>${minecraft.version}</version><scope>system</scope><systemPath>${project.basedir}/.maven-cache/minecraft-server-named.jar</systemPath></dependency>
+    <dependency><groupId>net.fabricmc</groupId><artifactId>fabric-loader</artifactId><version>${loader.version}</version><scope>provided</scope></dependency>
+    <dependency>
+      <groupId>net.fabricmc.fabric-api</groupId><artifactId>fabric-api</artifactId><version>${fabric-api.version}</version><scope>provided</scope>
+      <exclusions>
+        <!-- Fabric publishes this compatibility module as a POM without a jar for 26.3. -->
+        <exclusion><groupId>net.fabricmc.fabric-api</groupId><artifactId>fabric-api-deprecated</artifactId></exclusion>
+      </exclusions>
+    </dependency>
+    <!-- Compile-time libraries bundled with the official Minecraft 26.3 server jar. -->
+    <dependency><groupId>com.mojang</groupId><artifactId>brigadier</artifactId><version>1.3.11</version><scope>provided</scope></dependency>
+    <dependency><groupId>com.mojang</groupId><artifactId>datafixerupper</artifactId><version>10.0.21</version><scope>provided</scope></dependency>
+    <dependency><groupId>com.google.code.gson</groupId><artifactId>gson</artifactId><version>2.14.0</version><scope>provided</scope></dependency>
+    <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>33.6.0-jre</version><scope>provided</scope></dependency>
+    <dependency><groupId>it.unimi.dsi</groupId><artifactId>fastutil</artifactId><version>8.5.18</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.jspecify</groupId><artifactId>jspecify</artifactId><version>1.0.0</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.17</version><scope>provided</scope></dependency>
+    <dependency><groupId>org.graalvm.polyglot</groupId><artifactId>polyglot</artifactId><version>${graaljs.version}</version></dependency>
+    <dependency><groupId>org.graalvm.polyglot</groupId><artifactId>js-community</artifactId><version>${graaljs.version}</version><type>pom</type></dependency>
+  </dependencies>
+  <build>
+    <resources><resource><directory>src/main/resources</directory><filtering>true</filtering><includes><include>fabric.mod.json</include></includes></resource></resources>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version><configuration><release>25</release><encoding>UTF-8</encoding></configuration></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-resources-plugin</artifactId><version>3.3.1</version><configuration><useDefaultDelimiters>false</useDefaultDelimiters><delimiters><delimiter>${*}</delimiter></delimiters></configuration></plugin>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.6.0</version><executions><execution><phase>package</phase><goals><goal>shade</goal></goals><configuration><createDependencyReducedPom>false</createDependencyReducedPom><artifactSet><includes><include>org.graalvm.polyglot:*</include><include>org.graalvm.js:*</include><include>org.graalvm.regex:*</include><include>org.graalvm.truffle:*</include><include>org.graalvm.sdk:*</include><include>org.graalvm.shadowed:*</include></includes></artifactSet><filters><filter><artifact>*:*</artifact><excludes><exclude>META-INF/*.SF</exclude><exclude>META-INF/*.RSA</exclude><exclude>META-INF/*.DSA</exclude><exclude>module-info.class</exclude><exclude>META-INF/versions/**/module-info.class</exclude></excludes></filter></filters><transformers><transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/><transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer"><manifestEntries><Multi-Release>true</Multi-Release></manifestEntries></transformer></transformers></configuration></execution></executions></plugin>
+    </plugins>
+    <finalName>polyskript-js-${project.version}</finalName>
+  </build>
+</project>
+
+
+

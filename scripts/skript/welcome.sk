@@ -1,0 +1,63 @@
+# Built-in Skript subset example. Variables are shared and saved in scripts/variables.json.
+on join:
+    set {last_joined} to player
+    broadcast "Welcome %player%! Last joined: %{last_joined}%"
+
+on quit:
+    broadcast "%player% left the server."
+
+on chat:
+    if message contains "spoiler":
+        cancel event
+        send "That message was hidden by the script." to player
+
+on death:
+    broadcast "%player% died."
+
+on respawn:
+    send "You made it back!" to player
+
+on break:
+    if event-block is "minecraft:diamond_ore":
+        cancel event
+        send "That ore is protected by this script." to player
+
+command /skhello:
+    trigger:
+        if arg-1 is "secret":
+            set {secret_user} to player
+            send "Hello %player%! Your name was saved." to player
+        else:
+            send "Hello from Skript syntax, %player%! Try /skhello secret." to player
+
+command /skvisits:
+    trigger:
+        add 1 to {script_visits}
+        send "This command has been used %{script_visits}% times." to player
+
+command /skfruit:
+    trigger:
+        add "apple" to {fruits::*}
+        add "pear" to {fruits::*}
+        if "apple" is in {fruits::*}:
+            loop {fruits::*}:
+                send "Fruit %loop-number%: %loop-value%" to player
+
+command /skadmin:
+    trigger:
+        if player is op:
+            send "You are an operator." to player
+        else:
+            send "This command is for operators." to player
+
+command /skgift:
+    trigger:
+        give 3 of minecraft:emerald to player
+        send "Three emeralds were added if you had inventory space." to player
+
+command /sklast:
+    trigger:
+        if {secret_user} is set:
+            send "Saved player: %{secret_user}%" to player
+        else:
+            send "No secret user has been saved yet." to player
